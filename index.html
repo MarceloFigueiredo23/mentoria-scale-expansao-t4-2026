@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentoria Scale T4/2026 · Expansão · Marcelo Figueiredo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@75..100,500;75..100,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #FF2A1A;
+      --bg-depth: #3B0000;
+      --bg-deep-red: #A10F14;
+      --text-primary: #FFFFFF;
+      --text-muted: rgba(255,255,255,0.72);
+      --accent-gold: #FFD48A;
+      --accent-yellow: #FFF200;
+      --surface-glass: rgba(255,255,255,0.12);
+      --surface-glass-soft: rgba(255,255,255,0.08);
+      --surface-glass-strong: rgba(255,255,255,0.18);
+      --line: rgba(255,255,255,0.14);
+      --safe: #63D471;
+      --care: #FFD166;
+      --danger: #FF8A80;
+      --shadow: 0 18px 50px rgba(18,0,0,0.28);
+      --blur: 18px;
+      --radius-card: 28px;
+      --radius-table: 18px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 500;
+      background: var(--bg-depth);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 55% at 15% 5%, rgba(255, 42, 26, 0.55) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 85% 85%, rgba(161, 15, 20, 0.45) 0%, transparent 60%),
+        var(--bg-depth);
+      z-index: -1;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      background: rgba(59,0,0,0.88);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .brand-divider { width: 1px; height: 22px; background: var(--line); }
+    .brand-title {
+      font-size: 12px;
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    nav { display: flex; gap: 22px; flex-wrap: wrap; justify-content: flex-end; }
+    nav a {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent-gold); }
+
+    main { max-width: 1100px; margin: 0 auto; padding: 72px 48px 120px; }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+    }
+
+    .hero { margin-bottom: 72px; animation: fadeUp 0.65s ease both; }
+    .hero-title {
+      font-size: clamp(38px, 7vw, 72px);
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: -0.03em;
+      line-height: 0.94;
+      margin-bottom: 22px;
+    }
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 680px;
+      line-height: 1.6;
+    }
+    .hero-meta {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    section { margin-bottom: 88px; animation: fadeUp 0.65s ease both; }
+    .section-header { margin-bottom: 36px; }
+    .section-title {
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .section-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 680px;
+      line-height: 1.65;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--surface-glass-soft);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .pill.gold {
+      border-color: rgba(255,212,138,0.4);
+      color: var(--accent-gold);
+      background: rgba(255,212,138,0.1);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .metric {
+      background: var(--surface-glass);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-table);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+    .metric-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .metric-number {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .metric-number.safe { color: var(--safe); }
+    .metric-number.gold { color: var(--accent-gold); }
+    .metric small { font-size: 12px; color: var(--text-muted); }
+
+    .two, .three, .diag-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .two { grid-template-columns: 1fr 1fr; }
+    .three { grid-template-columns: 1fr 1fr 1fr; }
+    .diag-grid { grid-template-columns: 1fr 1fr; }
+
+    .content-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 32px 34px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .content-card.featured {
+      border-color: rgba(255,212,138,0.4);
+      background: rgba(255,212,138,0.07);
+    }
+    .content-card.ba {
+      border-color: rgba(99,212,113,0.35);
+      background: rgba(99,212,113,0.07);
+    }
+    .content-card.ee {
+      border-color: rgba(255,209,102,0.35);
+      background: rgba(255,209,102,0.07);
+    }
+    .content-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+    .content-card-title {
+      font-size: 24px;
+      font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .content-card-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .story-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .story-list li {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      padding-left: 18px;
+      border-left: 2px solid rgba(255,212,138,0.35);
+    }
+    .story-list li strong { color: var(--text-primary); }
+
+    .trail {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .trail-step {
+      background: var(--surface-glass-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-table);
+      padding: 22px 18px;
+      position: relative;
+    }
+    .trail-step.now {
+      border-color: rgba(255,212,138,0.45);
+      background: rgba(255,212,138,0.1);
+    }
+    .trail-step .n {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(255,255,255,0.12);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .trail-step.now .n { background: var(--accent-yellow); color: #3B0000; }
+    .trail-step .when {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+    .trail-step h3 {
+      font-size: 18px;
+      font-stretch: 75%;
+      margin-bottom: 8px;
+    }
+    .trail-step p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    .funnel-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .funnel-card h3 {
+      font-size: 22px;
+      font-stretch: 75%;
+      margin-bottom: 8px;
+    }
+    .funnel-card .tag-line {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .funnel-card.ba .tag-line {
+      background: rgba(99,212,113,0.18);
+      color: var(--safe);
+      border: 1px solid rgba(99,212,113,0.3);
+    }
+    .funnel-card.ee .tag-line {
+      background: rgba(255,209,102,0.18);
+      color: var(--care);
+      border: 1px solid rgba(255,209,102,0.3);
+    }
+
+    .steps {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--surface-glass-soft);
+      border: 1px solid var(--line);
+    }
+    .step .num {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(255,255,255,0.12);
+      font-weight: 700;
+      font-stretch: 75%;
+    }
+    .step h4 { font-size: 15px; margin-bottom: 4px; }
+    .step p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    .table-card {
+      background: var(--surface-glass);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-table);
+      padding: 22px 24px;
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+    .table-card h3 {
+      font-size: 18px;
+      font-stretch: 75%;
+      margin-bottom: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    th {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+    td { color: var(--text-muted); }
+    td strong, th strong { color: var(--text-primary); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .quote-block { text-align: center; padding: 42px 36px; }
+    .quote-text {
+      font-size: clamp(20px, 3.2vw, 28px);
+      font-weight: 700;
+      font-stretch: 75%;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+    .quote-source {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .agenda-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .agenda-item {
+      background: var(--surface-glass-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-table);
+      padding: 20px 18px;
+    }
+    .agenda-item .t {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+    }
+    .agenda-item h3 { font-size: 18px; font-stretch: 75%; margin-bottom: 6px; }
+    .agenda-item p { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+
+    .mix-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .mix-chip {
+      padding: 12px 16px;
+      background: var(--surface-glass-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-table);
+      text-align: center;
+      min-width: 110px;
+    }
+    .mix-chip strong {
+      display: block;
+      font-size: 22px;
+      font-stretch: 75%;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+    .mix-chip span {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .speak-note {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px dashed rgba(255,212,138,0.35);
+      background: rgba(255,212,138,0.06);
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .speak-note strong { color: var(--accent-gold); }
+
+    .sep { height: 1px; background: var(--line); margin-bottom: 88px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 36px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer p {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      header { padding: 14px 22px; }
+      nav { display: none; }
+      main { padding: 44px 22px 72px; }
+      .metrics, .two, .three, .funnel-compare, .trail, .agenda-grid, .diag-grid {
+        grid-template-columns: 1fr;
+      }
+      .content-card { padding: 26px 22px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-mark">
+      <svg fill="white" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 20"><path fill="#fff" d="M33.023 3.575c-2.001.003-3.093 1.21-3.09 3.32l.008 6.858c.003 2.11 1.098 3.315 3.1 3.312 2-.003 3.092-1.21 3.09-3.32l-.009-6.858c-.003-2.11-1.097-3.315-3.099-3.312zm.015 11.606c-.649.001-1.057-.356-1.058-1.298l-.009-7.122c-.001-.942.406-1.3 1.055-1.302.648 0 1.057.357 1.058 1.299l.009 7.122c.001.942-.407 1.3-1.055 1.301zm-6.1-3.176l.002 1.884c.001.942-.406 1.282-1.055 1.283-.648 0-1.056-.338-1.058-1.28l-.009-7.122c-.001-.942.406-1.3 1.055-1.302.648 0 1.057.357 1.058 1.299l.002 1.413 1.927-.002-.002-1.281c-.002-2.11-1.041-3.315-3.043-3.313-2 .003-3.037 1.21-3.034 3.32l.008 6.859c.003 2.11 1.042 3.314 3.043 3.312 2.002-.003 3.038-1.21 3.035-3.32l-.002-1.752-1.927.002zM13.055 6.352L8.68 10.813c-.06.062-.017.166.067.166l4.382-.006a.096.096 0 00.096-.097l-.006-4.456c0-.087-.103-.13-.163-.068zm5.862 7.88l-2.687.004a.035.035 0 00-.035.035l.004 2.879c0 .02-.015.035-.035.035l-3.01.004a.035.035 0 01-.034-.035l-.004-2.879a.035.035 0 00-.034-.035l-8.796.012a.141.141 0 01-.14-.142l-.003-2.624v-.004a.795.795 0 01.223-.588l8.758-8.928a.035.035 0 01.025-.01l2.846-.004c.005 0 .009.001.014.003a.367.367 0 01.216.348l.01 8.677c0 .019.017.035.036.035l2.641-.004a.035.035 0 00.035-.035l-.011-8.5c-.002-1.364-1.1-2.478-2.442-2.476L4.18.016a.035.035 0 00-.034.036l.008 6.856c0 .031.037.047.06.025l4.994-5.064a.034.034 0 01.024-.01l2.603-.003c.03 0 .046.037.025.06l-8.118 8.41a.034.034 0 01-.049 0l-1.529-1.55a.036.036 0 01-.01-.026L2.143.074A.035.035 0 002.104.04C.976.185.086 1.131 0 2.294v5.972l.011 8.9a2.48 2.48 0 001.937 2.424h14.974c1.15-.199 2.034-1.224 2.032-2.448l-.003-2.873a.035.035 0 00-.035-.036zM66.47 3.682l.01 7.895-2.104-7.892-2.557.003.017 13.19 1.834-.003-.012-9.553 2.55 9.55 2.094-.004-.016-13.188-1.816.002zm-23.33.031l-1.378 9.366-1.513-9.362-2.835.003.017 13.19 1.779-.003-.012-9.327 1.532 9.325 1.927-.003 1.396-9.46.012 9.458 1.928-.002-.017-13.19-2.835.005h-.001zm33.133-.043l-1.946.002-1.549 6.013-1.564-6.009-2.131.003 2.587 8.814.005 4.371 2.039-.003-.006-4.37 2.565-8.821zm-20.44.026l-2.058 13.192 1.871-.003.35-2.393 2.501-.003.355 2.392 2.057-.003-2.092-13.186-2.983.004zm.42 9.005l.974-6.67.99 6.668-1.964.002zm-5.793-8.998l-3.002.004.017 13.189 2.038-.003-.006-4.955.964-.002c2.038-.002 3.037-1.153 3.035-3.263l-.003-1.715c-.002-2.11-1.005-3.258-3.043-3.255zm.008 6.35h-.964L49.5 5.589l.964-.001c.648-.001 1.001.3 1.002 1.242l.003 1.978c.001.942-.35 1.245-1 1.245z"></path></svg>
+    </span>
+    <div class="brand-divider"></div>
+    <span class="brand-title">Mentoria Scale · Expansão</span>
+  </div>
+  <nav>
+    <a href="#agenda">Agenda</a>
+    <a href="#trajetoria">Trajetória</a>
+    <a href="#dois-funis">Dois funis</a>
+    <a href="#base-ativa">Base ativa</a>
+    <a href="#ee">Estruturação</a>
+    <a href="#cruzamento">Cruzamento</a>
+    <a href="#numeros">Números</a>
+    <a href="#levar">Levar</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero" id="topo">
+    <div class="eyebrow">Mentoria Scale T4/2026 · 07/08 · 18h–19h</div>
+    <h1 class="hero-title">Expansão<br>na prática.</h1>
+    <p class="hero-subtitle">
+      Como operamos hoje na Colli&amp;Co: <strong style="color:#fff">Base Ativa</strong> e
+      <strong style="color:#fff">Estruturação Estratégica</strong>. Dois funis, uma lógica:
+      próximo produto certo, no momento certo, com o Coordenador alinhado.
+    </p>
+    <div class="hero-meta">
+      <span class="pill gold">Marcelo Figueiredo · Farmer</span>
+      <span class="pill">Área + trajetória · depois Q&amp;A</span>
+      <span class="pill">Atualizado ago/2026</span>
+    </div>
+  </div>
+
+  <!-- AGENDA -->
+  <section id="agenda">
+    <div class="section-header">
+      <div class="eyebrow">60 minutos</div>
+      <h2 class="section-title">Como vai rolar.</h2>
+      <p class="section-desc">Mesmo formato da turma anterior: eu conto a operação, depois abrimos para perguntas.</p>
+    </div>
+    <div class="agenda-grid">
+      <div class="agenda-item">
+        <div class="t">~10 min</div>
+        <h3>Quem sou + área</h3>
+        <p>Trajetória na V4 e o que Expansão faz (e o que não faz).</p>
+      </div>
+      <div class="agenda-item">
+        <div class="t">~30 min</div>
+        <h3>Os dois funis</h3>
+        <p>Base Ativa e Estruturação Estratégica: etapas, ritmo, erros e o que funciona.</p>
+      </div>
+      <div class="agenda-item">
+        <div class="t">~20 min</div>
+        <h3>Perguntas</h3>
+        <p>Dúvidas da turma. Sem roteiro engessado: o que vocês querem cavar.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- TRAJETÓRIA -->
+  <section id="trajetoria">
+    <div class="section-header">
+      <div class="eyebrow">Trajetória · Colli&amp;Co</div>
+      <h2 class="section-title">Quatro capítulos.<br>Um arco comercial.</h2>
+      <p class="section-desc">Quase 4 anos na casa. Cada fase ensinou uma parte do jogo que uso hoje na Expansão.</p>
+    </div>
+
+    <div class="trail">
+      <article class="trail-step">
+        <div class="n">1</div>
+        <div class="when">~8 meses</div>
+        <h3>Outbound · Borges</h3>
+        <p>Abertura, ritmo e volume. Aprendi a gerar conversa do zero.</p>
+      </article>
+      <article class="trail-step">
+        <div class="n">2</div>
+        <div class="when">~2 anos</div>
+        <h3>SDR · Colli</h3>
+        <p>Qualificação e discovery. Ouvir para entender a dor real.</p>
+      </article>
+      <article class="trail-step">
+        <div class="n">3</div>
+        <div class="when">transição</div>
+        <h3>Closer · Colli</h3>
+        <p>Fechamento na ponte SDR → Farmer. Negociação e âncora.</p>
+      </article>
+      <article class="trail-step now">
+        <div class="n">4</div>
+        <div class="when">hoje</div>
+        <h3>Farmer · Colli</h3>
+        <p>Base ativa + Estruturação. Expansão com quem já confia na V4.</p>
+      </article>
+    </div>
+
+    <div class="content-card featured" style="margin-top:20px;">
+      <div class="content-card-label">Por que isso importa para vocês</div>
+      <div class="content-card-title">Expansão não é “vender de novo”.</div>
+      <p class="content-card-desc" style="margin-bottom:0;">
+        No Farmer, a confiança já existe. O jogo muda: priorizar carteira, alinhar Coordenador,
+        ler momento emocional e só então propor. Quem veio de aquisição e tenta pitch de lead novo
+        na base ativa queima a conta.
+      </p>
+    </div>
+
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- DOIS FUNIS -->
+  <section id="dois-funis">
+    <div class="section-header">
+      <div class="eyebrow">Mapa mental</div>
+      <h2 class="section-title">Dois funis.<br>Uma lógica.</h2>
+      <p class="section-desc">Hoje a Expansão na Colli opera em duas frentes paralelas. Misturar as duas no mesmo raciocínio é o erro mais comum.</p>
+    </div>
+
+    <div class="funnel-compare">
+      <div class="content-card ba funnel-card">
+        <span class="tag-line">Funil 1</span>
+        <h3>Base Ativa</h3>
+        <p class="content-card-desc">
+          Carteira ativa (quase sempre com EXECUTAR). Expandimos escopo, SABER, TER ou EXECUTAR.
+          Fonte de verdade: Cockpit Expansion + Account Planning com o squad.
+        </p>
+        <ul class="story-list">
+          <li><strong>Quem:</strong> carteira ativa dos 3 squads (Invictus, Billions, Exclusive).</li>
+          <li><strong>Gate:</strong> funil do Flow (AP → diagnóstico → proposta → win).</li>
+          <li><strong>Ritmo:</strong> volume de opps + visitas + ticket.</li>
+        </ul>
+      </div>
+      <div class="content-card ee funnel-card">
+        <span class="tag-line">Funil 2</span>
+        <h3>Estruturação Estratégica</h3>
+        <p class="content-card-desc">
+          Cliente entrou (ou está em ciclo) com diagnóstico SABER. Monetizamos pós-entrega:
+          Conversa de Transição → pitch → EXECUTAR / mix.
+        </p>
+        <ul class="story-list">
+          <li><strong>Quem:</strong> entradas de aquisição + contas em ciclo E.E.</li>
+          <li><strong>Gate:</strong> pitch com data (unidade do funil).</li>
+          <li><strong>Ritmo:</strong> pitches/mês × conversão × ticket médio.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-card quote-block" style="margin-top:8px;">
+      <p class="quote-text">“A chave para a rentabilidade não está em encontrar clientes novos, mas em manter os existentes e obter mais trabalho deles.”</p>
+      <p class="quote-source">David Maister · First Among Equals</p>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- BASE ATIVA -->
+  <section id="base-ativa">
+    <div class="section-header">
+      <div class="eyebrow">Funil 1 · Base Ativa</div>
+      <h2 class="section-title">Cultivar a<br>carteira ativa.</h2>
+      <p class="section-desc">Não caço lead novo. Leio a carteira, priorizo, alinho Coordenador e apresento o próximo produto calibrado.</p>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">TCV Jul (só BA)</div>
+        <div class="metric-number safe">R$ 214k</div>
+        <small>12 wins · TM R$ 17,8k</small>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Meta ago · volume</div>
+        <div class="metric-number gold">≥ 35</div>
+        <small>opps mapeadas → reunião → win</small>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Foco ticket</div>
+        <div class="metric-number">≥ R$ 3k</div>
+        <small>SEO / gestão · whales com cuidado</small>
+      </div>
+      <div class="metric">
+        <div class="metric-label">ABM presencial</div>
+        <div class="metric-number">visitas</div>
+        <small>jul: 3 · ago: Jundiá, Silmax, Oxxi…</small>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-label">Como o funil BA anda</div>
+      <div class="content-card-title">Da carteira ao fechamento.</div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h4>Leitura da carteira</h4>
+            <p>Cockpit: LT, Tier, Score/flag, FII, break-even. Janela de Ouro (LT &lt; 4m) tem prioridade máxima.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h4>Account Planning com Coordenador</h4>
+            <p>Semana a semana. Cliente + produto + momento emocional. Saída: oportunidade no funil do Flow.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h4>Funil do Flow (Cockpit Expansion)</h4>
+            <p>Account Planning → Diagnóstico → Construção da POC / Proposta → Reunião agendada → Apresentação → Follow-up → Finalizado (ou Drop). Cada opp anda etapa a etapa.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <h4>Fechamento + entrega volta a rodar</h4>
+            <p>Win vira trabalho do squad. Eu já olho o próximo horizonte (H1/H2/H3) sem atropelar a entrega.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="content-card" style="margin-bottom:0;">
+        <div class="content-card-label">O que o Farmer faz</div>
+        <ul class="story-list" style="margin-bottom:0;">
+          <li>Prioriza carteira e monta tese de expansão</li>
+          <li>Alinha Coordenador antes de abordar</li>
+          <li>Conduz proposta / POC / fechamento</li>
+          <li>ABM: visitas, relacionamento, follow de NPS alto</li>
+          <li>Atualiza Cockpit depois de cada interação</li>
+        </ul>
+      </div>
+      <div class="content-card" style="margin-bottom:0;">
+        <div class="content-card-label">O que o Farmer não faz</div>
+        <ul class="story-list" style="margin-bottom:0;">
+          <li>Não resolve entrega / operação no lugar do Coord</li>
+          <li>Não dá desconto além da âncora sem aprovação</li>
+          <li>Não marca cliente sem alinhar o squad</li>
+          <li>Não força ticket alto quando o break-even ainda não sustenta a narrativa</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-card" style="margin-top:16px;">
+      <div class="content-card-label">Filtros que uso todo dia</div>
+      <div class="mix-row" style="margin-top:0;">
+        <div class="mix-chip"><strong>LT</strong><span>tempo de casa</span></div>
+        <div class="mix-chip"><strong>&lt;4m</strong><span>janela de ouro</span></div>
+        <div class="mix-chip"><strong>Tier</strong><span>porte</span></div>
+        <div class="mix-chip"><strong>Score</strong><span>saúde</span></div>
+        <div class="mix-chip"><strong>BE</strong><span>investido vs resultado</span></div>
+        <div class="mix-chip"><strong>FII</strong><span>fee mensal</span></div>
+      </div>
+      <p class="content-card-desc" style="margin:18px 0 0;">
+        Regra prática: break-even ok = evidência de ROI para escalar. Break-even negativo = alinhar entrega ou SABER antes de propor expansão grande.
+        Flag Danger sozinha não bloqueia se o BE estiver saudável.
+      </p>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- ESTRUTURAÇÃO -->
+  <section id="ee">
+    <div class="section-header">
+      <div class="eyebrow">Funil 2 · Estruturação Estratégica</div>
+      <h2 class="section-title">Do diagnóstico<br>ao EXECUTAR.</h2>
+      <p class="section-desc">Produto SABER (~4–5 semanas). No fim, o cliente tem plano. O Farmer entra para monetizar: executar o plano com time alocado.</p>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Pitches jul</div>
+        <div class="metric-number gold">25</div>
+        <small>unidade do funil E.E (com data)</small>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Wins jul</div>
+        <div class="metric-number safe">6</div>
+        <small>TCV R$ 194k · TM R$ 32k</small>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Conv. jul (cohorte)</div>
+        <div class="metric-number safe">28%</div>
+        <small>7 monetizados ÷ 25 pitches</small>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Melhor tier</div>
+        <div class="metric-number">MEDIUM</div>
+        <small>48,6% conv · TM ~R$ 60k</small>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-card-label">Fluxo crítico</div>
+      <div class="content-card-title">SABER → Transição → Pitch → Fechamento.</div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h4>Entrada / kick-off</h4>
+            <p>Cliente chega via aquisição (E.E pontual, mix, às vezes já EXECUTAR). No kick-off mapeamos tese: SABER / TER / próximo passo de monetização.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h4>Entrega do diagnóstico</h4>
+            <p>Estrategista + time entregam plano (persona, funil, mídia, CRM, break-even, etc.). Farmer acompanha timing, não rouba o microfone da entrega.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h4>Conversa de Transição (obrigatória)</h4>
+            <p>Cliente verbaliza a própria dor. Só depois disso vem proposta. Sem isso, pitch vira “vendedor entrando na sala”.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <h4>Pitch com data</h4>
+            <p>Apresento cadeiras (time), escopo e investimento. Gate do funil = pitch datado. Follow / Aceito / Monetizado / Drop.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="table-card" style="margin-bottom:0;">
+        <h3>Funil E.E · cohorte jul</h3>
+        <table>
+          <thead><tr><th>Etapa</th><th class="num">Qtd</th></tr></thead>
+          <tbody>
+            <tr><td>Pitches com data</td><td class="num"><strong>25</strong></td></tr>
+            <tr><td>Monetizado / Já</td><td class="num">7</td></tr>
+            <tr><td>Follow</td><td class="num">9</td></tr>
+            <tr><td>Aceito</td><td class="num">2</td></tr>
+            <tr><td>Drop</td><td class="num">6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-card" style="margin-bottom:0;">
+        <h3>Por que MEDIUM importa</h3>
+        <table>
+          <thead><tr><th>Tier</th><th>Conv.</th><th class="num">TM win</th></tr></thead>
+          <tbody>
+            <tr><td>SMALL</td><td>36,7%</td><td class="num">R$ 38k</td></tr>
+            <tr><td><strong>MEDIUM</strong></td><td><strong>48,6%</strong></td><td class="num"><strong>R$ 60k</strong></td></tr>
+            <tr><td>TINY</td><td>11%</td><td class="num">—</td></tr>
+            <tr><td>LARGE</td><td>amostra fraca</td><td class="num">ciclo longo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="content-card featured" style="margin-top:16px;">
+      <div class="content-card-label">Postura no pitch E.E</div>
+      <div class="content-card-title">Consultivo, não “vendedor que invade”.</div>
+      <ul class="story-list" style="margin-bottom:0;">
+        <li>Entro depois do feedback positivo da entrega (estrategista apresenta).</li>
+        <li>Mostro as <strong>cadeiras</strong> necessárias para executar o plano (GP, tráfego, copy, design, CRM…).</li>
+        <li>Âncora de preço: apresento um pouco acima do ideal; cedo dentro da margem sem drama.</li>
+        <li>Objeção comum (“preciso pensar / orçamento”): levo o <strong>break-even</strong> na mesa (investido vs resultado) para validar se a venda faz sentido no número, não só no feeling.</li>
+        <li>TTC médio pitch→win em jul: <strong>~14 dias</strong>. Follow sem data morre.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- CRUZAMENTO -->
+  <section id="cruzamento">
+    <div class="section-header">
+      <div class="eyebrow">Onde os funis se tocam</div>
+      <h2 class="section-title">Mesma cabeça.<br>Gates diferentes.</h2>
+      <p class="section-desc">Os dois funis pedem priorização, alinhamento com entrega e proposta calibrada. O que muda é a unidade de medida e o momento de entrada.</p>
+    </div>
+
+    <div class="table-card">
+      <h3>Comparativo rápido</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Dimensão</th>
+            <th>Base Ativa</th>
+            <th>Estruturação (E.E)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cliente</strong></td>
+            <td>Carteira ativa, EXECUTAR rodando</td>
+            <td>Ciclo SABER / entrada recente</td>
+          </tr>
+          <tr>
+            <td><strong>Unidade do funil</strong></td>
+            <td>Opp no Flow (AP → diagnóstico → proposta)</td>
+            <td>Pitch com data</td>
+          </tr>
+          <tr>
+            <td><strong>Parceiro interno</strong></td>
+            <td>Coordenador do squad</td>
+            <td>Estrategista + Coord + kick-off</td>
+          </tr>
+          <tr>
+            <td><strong>Momento crítico</strong></td>
+            <td>Janela de Ouro + BE ok</td>
+            <td>Conversa de Transição pós-SABER</td>
+          </tr>
+          <tr>
+            <td><strong>Ferramenta</strong></td>
+            <td>Cockpit Expansion</td>
+            <td>CRM E.E (planilha) + agenda</td>
+          </tr>
+          <tr>
+            <td><strong>Erro clássico</strong></td>
+            <td>Vender sem Coord / sem tese</td>
+            <td>Pitch antes do cliente verbalizar dor</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="three">
+      <div class="content-card" style="margin-bottom:0;">
+        <div class="content-card-label">Semanal</div>
+        <div class="content-card-title">Account Planning</div>
+        <p class="content-card-desc" style="margin:0;">Por squad. Lista curta de contas com próximo passo datado.</p>
+      </div>
+      <div class="content-card" style="margin-bottom:0;">
+        <div class="content-card-label">Diário</div>
+        <div class="content-card-title">Daily Monetização</div>
+        <p class="content-card-desc" style="margin:0;">Pipe BA + Follow E.E. O que destravar hoje.</p>
+      </div>
+      <div class="content-card" style="margin-bottom:0;">
+        <div class="content-card-label">Contínuo</div>
+        <div class="content-card-title">ABM + registro</div>
+        <p class="content-card-desc" style="margin:0;">Visita, check-in útil, Cockpit atualizado. Se não está no sistema, não existiu.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- NÚMEROS -->
+  <section id="numeros">
+    <div class="section-header">
+      <div class="eyebrow">Foto de julho · para ancorar a conversa</div>
+      <h2 class="section-title">Números que<br>sustentam o discurso.</h2>
+      <p class="section-desc">Não é vanity. É para a turma ver que Expansão é sistema: volume × taxa × ticket, nos dois funis.</p>
+    </div>
+
+    <div class="two">
+      <div class="content-card ba" style="margin-bottom:0;">
+        <div class="content-card-label">Base Ativa · jul</div>
+        <div class="content-card-title">R$ 214.332</div>
+        <ul class="story-list" style="margin-bottom:0;">
+          <li>12 wins · ticket médio R$ 17.861</li>
+          <li>3 visitas presenciais BA</li>
+          <li>Check-ins: 29 no radar, 6 accepted úteis (tese de expansão)</li>
+          <li>Ago: ≥ 35 opps + ticket + visitas</li>
+        </ul>
+      </div>
+      <div class="content-card ee" style="margin-bottom:0;">
+        <div class="content-card-label">E.E · jul (Marcelo + Sara)</div>
+        <div class="content-card-title">R$ 194.153</div>
+        <ul class="story-list" style="margin-bottom:0;">
+          <li>25 pitches · 6 fechamentos no mês</li>
+          <li>Conv. cohorte 28% (ainda com Follow aberto)</li>
+          <li>Entre concluídos: 50% (6 win ÷ 6 drop)</li>
+          <li>Mix wins: Executar 4 · Saber 1 · Saber+Ter 1</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-card" style="margin-top:16px;">
+      <h3>Histórico 2026 · jan → jul</h3>
+      <p style="font-size:12px;color:var(--text-muted);margin:-6px 0 14px;line-height:1.5;">
+        BA = Farmer Marcelo (Data Assinatura). E.E = unidade Marcelo + Sara (Data do fechamento). Ago ainda em aberto.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Mês</th>
+            <th class="num">BA wins</th>
+            <th class="num">BA TCV</th>
+            <th class="num">E.E wins</th>
+            <th class="num">E.E TCV</th>
+            <th class="num">Total TCV</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Jan</td><td class="num">7</td><td class="num">R$ 65.550</td><td class="num">3</td><td class="num">R$ 296.230</td><td class="num"><strong>R$ 361.780</strong></td></tr>
+          <tr><td>Fev</td><td class="num">8</td><td class="num">R$ 450.565</td><td class="num">0</td><td class="num">—</td><td class="num"><strong>R$ 450.565</strong></td></tr>
+          <tr><td>Mar</td><td class="num">5</td><td class="num">R$ 31.166</td><td class="num">11</td><td class="num">R$ 556.953</td><td class="num"><strong>R$ 588.119</strong></td></tr>
+          <tr><td>Abr</td><td class="num">6</td><td class="num">R$ 157.762</td><td class="num">7</td><td class="num">R$ 465.887</td><td class="num"><strong>R$ 623.649</strong></td></tr>
+          <tr><td>Mai</td><td class="num">6</td><td class="num">R$ 64.591</td><td class="num">11</td><td class="num">R$ 690.549</td><td class="num"><strong>R$ 755.140</strong></td></tr>
+          <tr><td>Jun</td><td class="num">7</td><td class="num">R$ 81.425</td><td class="num">8</td><td class="num">R$ 284.837</td><td class="num"><strong>R$ 366.263</strong></td></tr>
+          <tr><td><strong>Jul</strong></td><td class="num"><strong>12</strong></td><td class="num"><strong>R$ 214.332</strong></td><td class="num"><strong>6</strong></td><td class="num"><strong>R$ 194.153</strong></td><td class="num"><strong>R$ 408.485</strong></td></tr>
+          <tr>
+            <td><strong>YTD</strong></td>
+            <td class="num"><strong>51</strong></td>
+            <td class="num"><strong>R$ 1.065.391</strong></td>
+            <td class="num"><strong>46</strong></td>
+            <td class="num"><strong>R$ 2.488.610</strong></td>
+            <td class="num"><strong>R$ 3.554.001</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="content-card" style="margin-top:16px;">
+      <div class="content-card-label">Leitura de gestão</div>
+      <div class="content-card-title">Para agosto bater julho no E.E…</div>
+      <p class="content-card-desc" style="margin-bottom:0;">
+        Só limpar Follow/Aceito referencia ~4,8 wins. Jul fechou 6. Então é obrigatório
+        <strong style="color:#fff">gerar pitch novo</strong> (Semana* + kick-offs das entradas).
+        No BA, o jogo é volume de opps com tese no funil do Flow, não card fantasma.
+      </p>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- LEVAR -->
+  <section id="levar">
+    <div class="section-header">
+      <div class="eyebrow">Para a turma levar</div>
+      <h2 class="section-title">Cinco frases<br>que eu gostaria que ficassem.</h2>
+    </div>
+
+    <div class="diag-grid">
+      <div class="content-card" style="margin-bottom:0;">
+        <div class="content-card-title" style="font-size:20px;">1. Expansão ≠ aquisição</div>
+        <p class="content-card-desc" style="margin:0;">Confiança já existe. O produto certo no momento certo vence o pitch genérico.</p>
+      </div>
+      <div class="content-card" style="margin-bottom:0;">
+        <div class="content-card-title" style="font-size:20px;">2. Dois funis, dois gates</div>
+        <p class="content-card-desc" style="margin:0;">BA mede opp no Flow (AP → diagnóstico → proposta). E.E mede pitch datado. Não misture o relatório.</p>
+      </div>
+      <div class="content-card" style="margin-bottom:0;">
+        <div class="content-card-title" style="font-size:20px;">3. Coord antes do cliente</div>
+        <p class="content-card-desc" style="margin:0;">Account Planning não é burocracia. É o que evita queimar a conta.</p>
+      </div>
+      <div class="content-card" style="margin-bottom:0;">
+        <div class="content-card-title" style="font-size:20px;">4. Transição antes do pitch</div>
+        <p class="content-card-desc" style="margin:0;">No SABER/E.E, o cliente precisa verbalizar a dor. Depois disso a proposta “fecha sozinha”.</p>
+      </div>
+    </div>
+
+    <div class="content-card featured" style="margin-top:16px;">
+      <div class="content-card-title" style="font-size:20px;">5. Sistema bate herói</div>
+      <p class="content-card-desc" style="margin:0;">
+        Volume × conversão × ticket. Visita + registro + follow com data.
+        Pódio vem de rotina chata bem feita, não de um pitch mágico por mês.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <svg fill="white" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77 20" style="opacity:0.5"><path fill="#fff" d="M33.023 3.575c-2.001.003-3.093 1.21-3.09 3.32l.008 6.858c.003 2.11 1.098 3.315 3.1 3.312 2-.003 3.092-1.21 3.09-3.32l-.009-6.858c-.003-2.11-1.097-3.315-3.099-3.312zm.015 11.606c-.649.001-1.057-.356-1.058-1.298l-.009-7.122c-.001-.942.406-1.3 1.055-1.302.648 0 1.057.357 1.058 1.299l.009 7.122c.001.942-.407 1.3-1.055 1.301zm-6.1-3.176l.002 1.884c.001.942-.406 1.282-1.055 1.283-.648 0-1.056-.338-1.058-1.28l-.009-7.122c-.001-.942.406-1.3 1.055-1.302.648 0 1.057.357 1.058 1.299l.002 1.413 1.927-.002-.002-1.281c-.002-2.11-1.041-3.315-3.043-3.313-2 .003-3.037 1.21-3.034 3.32l.008 6.859c.003 2.11 1.042 3.314 3.043 3.312 2.002-.003 3.038-1.21 3.035-3.32l-.002-1.752-1.927.002zM13.055 6.352L8.68 10.813c-.06.062-.017.166.067.166l4.382-.006a.096.096 0 00.096-.097l-.006-4.456c0-.087-.103-.13-.163-.068zm5.862 7.88l-2.687.004a.035.035 0 00-.035.035l.004 2.879c0 .02-.015.035-.035.035l-3.01.004a.035.035 0 01-.034-.035l-.004-2.879a.035.035 0 00-.034-.035l-8.796.012a.141.141 0 01-.14-.142l-.003-2.624v-.004a.795.795 0 01.223-.588l8.758-8.928a.035.035 0 01.025-.01l2.846-.004c.005 0 .009.001.014.003a.367.367 0 01.216.348l.01 8.677c0 .019.017.035.036.035l2.641-.004a.035.035 0 00.035-.035l-.011-8.5c-.002-1.364-1.1-2.478-2.442-2.476L4.18.016a.035.035 0 00-.034.036l.008 6.856c0 .031.037.047.06.025l4.994-5.064a.034.034 0 01.024-.01l2.603-.003c.03 0 .046.037.025.06l-8.118 8.41a.034.034 0 01-.049 0l-1.529-1.55a.036.036 0 01-.01-.026L2.143.074A.035.035 0 002.104.04C.976.185.086 1.131 0 2.294v5.972l.011 8.9a2.48 2.48 0 001.937 2.424h14.974c1.15-.199 2.034-1.224 2.032-2.448l-.003-2.873a.035.035 0 00-.035-.036zM66.47 3.682l.01 7.895-2.104-7.892-2.557.003.017 13.19 1.834-.003-.012-9.553 2.55 9.55 2.094-.004-.016-13.188-1.816.002zm-23.33.031l-1.378 9.366-1.513-9.362-2.835.003.017 13.19 1.779-.003-.012-9.327 1.532 9.325 1.927-.003 1.396-9.46.012 9.458 1.928-.002-.017-13.19-2.835.005h-.001zm33.133-.043l-1.946.002-1.549 6.013-1.564-6.009-2.131.003 2.587 8.814.005 4.371 2.039-.003-.006-4.37 2.565-8.821zm-20.44.026l-2.058 13.192 1.871-.003.35-2.393 2.501-.003.355 2.392 2.057-.003-2.092-13.186-2.983.004zm.42 9.005l.974-6.67.99 6.668-1.964.002zm-5.793-8.998l-3.002.004.017 13.189 2.038-.003-.006-4.955.964-.002c2.038-.002 3.037-1.153 3.035-3.263l-.003-1.715c-.002-2.11-1.005-3.258-3.043-3.255zm.008 6.35h-.964L49.5 5.589l.964-.001c.648-.001 1.001.3 1.002 1.242l.003 1.978c.001.942-.35 1.245-1 1.245z"></path></svg>
+  <p>Mentoria Scale T4/2026 · Expansão · Marcelo Figueiredo · 07/08/2026</p>
+</footer>
+
+</body>
+</html>
